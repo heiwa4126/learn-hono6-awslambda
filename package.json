@@ -7,9 +7,9 @@
 	"scripts": {
 		"test": "bun test test/*.test.ts",
 		"cdk": "cdk",
-		"format": "oxfmt",
-		"lint": "oxlint",
-		"check": "oxfmt && oxlint --fix",
+		"format": "bun fmt",
+		"lint": "bun check --no-script",
+		"check": "bun fmt && bun check --no-script",
 		"list": "cdk list",
 		"synth": "cdk synth",
 		"deploy": "cdk deploy --express --outputs-file outputs.json",
@@ -17,7 +17,8 @@
 		"diff": "cdk diff",
 		"destroy": "cdk destroy --express",
 		"dev": "bun --watch script/bun.ts",
-		"curl": "./script/curl.sh"
+		"curl": "./script/curl.sh",
+		"lint-tsc": "tsc --noEmit"
 	},
 	"dependencies": {
 		"@js-temporal/polyfill": "^0.5.1",
